@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cute Yes/No Steps 💕</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/harsh-shiv/images/main/1.jpg">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(-45deg, 
+        #ffc6d3,
+        #ffb6c1,
+        #ffd1dc,
+        #ffe6f0,
+        #fff0f5,
+        #ffe1e9,
+        #ffc9d5,
+        #ffb0c1
+      );
+      background-size: 300% 300%;
+      animation: gradientBG 20s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+      font-family: 'Comic Sans MS', cursive;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated background overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      right: -50%;
+      bottom: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, transparent 0%, rgba(255, 255, 255, 0.1) 45%, transparent 70%),
+                  radial-gradient(circle at center, transparent 0%, rgba(255, 255, 255, 0.1) 35%, transparent 60%);
+      animation: rotateBackground 30s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+      transform-origin: center center;
+      pointer-events: none;
+      opacity: 0.8;
+      mix-blend-mode: soft-light;
+    }
+
+    /* Sparkly stars overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(1px 1px at 50% 50%, #fff 100%, transparent),
+        radial-gradient(1px 1px at 40% 40%, #fff 100%, transparent),
+        radial-gradient(2px 2px at 30% 30%, #fff 100%, transparent),
+        radial-gradient(2px 2px at 20% 20%, #fff 100%, transparent);
+      background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+      animation: sparkle 60s ease-in-out infinite;
+      pointer-events: none;
+      opacity: 0.2;
+    }
+
+    @keyframes rotateBackground {
+      0% {
+        transform: rotate(0deg) scale(1);
+        opacity: 0.5;
+      }
+      50% {
+        transform: rotate(180deg) scale(1.2);
+        opacity: 0.7;
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+        opacity: 0.5;
+      }
+    }
+
+    @keyframes sparkle {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.2;
+        background-position: 
+          0 0,
+          0 0,
+          0 0,
+          0 0;
+      }
+      50% {
+        transform: translateY(-500px) rotate(180deg);
+        opacity: 0.4;
+        background-position: 
+          -200px -200px,
+          -100px -100px,
+          100px 100px,
+          200px 200px;
+      }
+    }
+
+    @keyframes gradientBG {
+      0%, 100% {
+        background-position: 0% 50%;
+        filter: hue-rotate(0deg) brightness(1);
+      }
+      25% {
+        background-position: 100% 50%;
+        filter: hue-rotate(2deg) brightness(1.05);
+      }
+      50% {
+        background-position: 50% 100%;
+        filter: hue-rotate(-2deg) brightness(1);
+      }
+      75% {
+        background-position: 0% 50%;
+        filter: hue-rotate(1deg) brightness(1.02);
+      }
+    }
+
+    /* Add a subtle glow effect */
+    .container::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      right: -15px;
+      bottom: -15px;
+      background: radial-gradient(circle at center, rgba(255, 182, 193, 0.3) 0%, transparent 70%);
+      border-radius: 35px;
+      z-index: -1;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        opacity: 0.5;
+        transform: scale(1);
+      }
+      to {
+        opacity: 0.7;
+        transform: scale(1.02);
+      }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 5px 25px rgba(255, 133, 162, 0.4);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    img {
+      width: 200px;
+      height: 200px;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+      object-fit: cover;
+      animation: pulse 2s ease-in-out infinite;
+      will-change: transform;
+      transition: all 0.3s ease-in-out;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    h2 {
+      color: #ff4d7c;
+      margin: 1rem 0;
+      text-shadow: 2px 2px 4px rgba(255, 133, 162, 0.3);
+      transition: opacity 0.3s ease-in-out;
+      will-change: opacity;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      position: relative;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      min-width: 120px;
+    }
+
+    .btn-yes {
+      background: linear-gradient(45deg, #ff85a2, #ff5e85);
+      color: white;
+      box-shadow: 0 5px 15px rgba(255, 94, 133, 0.4);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(255, 94, 133, 0.6);
+    }
+
+    .btn-no {
+      background: linear-gradient(45deg, #ff9eb5, #ff85a2);
+      color: white;
+      box-shadow: 0 5px 15px rgba(255, 94, 133, 0.4);
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+    }
+
+    @keyframes dodge {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(var(--moveX), var(--moveY)) rotate(var(--rotation)); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    .btn-no.dodging {
+      animation: dodge 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: floatHeart 6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+        transform: translateY(90vh) translateX(10px) rotate(45deg) scale(1.2);
+      }
+      40% {
+        transform: translateY(60vh) translateX(-20px) rotate(180deg) scale(1);
+      }
+      60% {
+        transform: translateY(40vh) translateX(20px) rotate(270deg) scale(1.2);
+      }
+      90% {
+        opacity: 1;
+        transform: translateY(10vh) translateX(-10px) rotate(345deg) scale(1);
+      }
+      100% {
+        transform: translateY(-20px) translateX(0) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .heart:nth-child(even) {
+      animation-duration: 7s;
+      animation-delay: -0.5s;
+    }
+
+    .heart:nth-child(3n) {
+      animation-duration: 5s;
+      animation-delay: -1s;
+    }
+
+    .heart:nth-child(5n) {
+      animation-duration: 8s;
+      animation-delay: -2s;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="container">
+    <img id="stepImg" src="https://raw.githubusercontent.com/harsh-shiv/images/main/1.jpg" alt="cute">
+    <h2 id="question">Do you love me more than yesterday?🥺</h2>
+    <div class="buttons">
+      <button class="btn btn-yes" onclick="nextStep()">Yes 💖</button>
+      <button class="btn btn-no" id="noBtn">No 😢</button>
+    </div>
+  </div>
+
+  <script>
+    let step = 0;
+    const questions = [
+      "Will you always be my forever? 🌙",
+      "Do I make you smile even when I annoy you? 😋",      
+      "Am I the luckiest to have you in my life? ✨",
+      "Do you feel special when you're with me? ✨",
+      "Will you let me steal your hugs anytime I want? 🤗",
+      "Do you secretly love it when I call you mine? ❤️",
+      "Will you always support me no matter what? 🌟",
+      "Do you think we're made for each other? 💫",
+      "Would you choose me every single time? 💝"
+    ];
+    const images = [
+      "https://raw.githubusercontent.com/harsh-shiv/images/main/1.jpg",
+      "https://raw.githubusercontent.com/harsh-shiv/images/main/2.jpg",
+      "https://raw.githubusercontent.com/harsh-shiv/images/main/3.jpg",
+      "https://raw.githubusercontent.com/harsh-shiv/images/main/4.jpg",
+      "https://raw.githubusercontent.com/harsh-shiv/images/main/5.jpg",
+      "https://raw.githubusercontent.com/harsh-shiv/images/main/6.jpg",
+      "https://raw.githubusercontent.com/harsh-shiv/images/main/7.jpg",
+      "https://raw.githubusercontent.com/harsh-shiv/images/main/8.jpg",
+      "https://raw.githubusercontent.com/harsh-shiv/images/main/9.jpg"
+    ];
+
+    function nextStep() {
+      step++;
+      if(step < questions.length) {
+        document.getElementById("question").innerText = questions[step];
+        document.getElementById("stepImg").src = images[step];
+      } else {
+        document.getElementById("question").innerText = "Thank you for making every moment magical! You mean everything to me! 💝✨";
+        document.getElementById("stepImg").src = "https://raw.githubusercontent.com/harsh-shiv/images/main/10.jpg";
+        document.getElementById("noBtn").style.display = "none";
+      }
+    }
+
+    // Create floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '💗';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+      document.getElementById('hearts').appendChild(heart);
+      
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+
+    // No button dodge functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      const noBtn = document.getElementById('noBtn');
+      let isDodging = false;
+      let lastMoveTime = 0;
+      const DODGE_COOLDOWN = 800; // ms between dodges
+
+      const messages = [
+        "Nope! 😅",
+        "Try again! 😜",
+        "Not here! 🤪",
+        "Miss me! 😘",
+        "Too slow! 🏃‍♂️",
+        "Nice try! 😏",
+        "Can't catch me! 💫",
+        "Almost... NOT! 😎",
+        "Keep trying! 🎯",
+        "Wheee! 🎪"
+      ];
+
+      function dodgeCursor(e) {
+        const now = Date.now();
+        if (isDodging || now - lastMoveTime < DODGE_COOLDOWN) return;
+        
+        const rect = noBtn.getBoundingClientRect();
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
+        const buttonCenterX = rect.left + rect.width / 2;
+        const buttonCenterY = rect.top + rect.height / 2;
+        
+        const distance = Math.hypot(mouseX - buttonCenterX, mouseY - buttonCenterY);
+        
+        if (distance < 120) { // Increased detection range for smoother avoidance
+          isDodging = true;
+          lastMoveTime = now;
+          
+          // Calculate dodge direction away from cursor
+          const angle = Math.atan2(buttonCenterY - mouseY, buttonCenterX - mouseX);
+          const dodgeDistance = 150;
+          
+          const moveX = Math.cos(angle) * dodgeDistance;
+          const moveY = Math.sin(angle) * dodgeDistance;
+          const rotation = (Math.random() - 0.5) * 45; // -22.5 to 22.5 degrees
+          
+          // Set CSS variables for the animation
+          noBtn.style.setProperty('--moveX', `${moveX}px`);
+          noBtn.style.setProperty('--moveY', `${moveY}px`);
+          noBtn.style.setProperty('--rotation', `${rotation}deg`);
+          
+          // Add dodging class to trigger animation
+          noBtn.classList.add('dodging');
+          
+          // Change text with a smooth fade
+          const newMessage = messages[Math.floor(Math.random() * messages.length)];
+          noBtn.style.opacity = '0';
+          setTimeout(() => {
+            noBtn.textContent = newMessage;
+            noBtn.style.opacity = '1';
+          }, 150);
+          
+          // Reset after animation completes
+          setTimeout(() => {
+            noBtn.classList.remove('dodging');
+            isDodging = false;
+          }, 800);
+        }
+      }
+
+      // Throttled mousemove handler for performance
+      let lastMouseMoveTime = 0;
+      document.addEventListener('mousemove', (e) => {
+        const now = Date.now();
+        if (now - lastMouseMoveTime > 16) { // Limit to ~60fps
+          lastMouseMoveTime = now;
+          dodgeCursor(e);
+        }
+      });
+      
+      // Handle hover attempts
+      noBtn.addEventListener('mouseenter', dodgeCursor);
+    });
+  </script>
+</body>
+</html>
